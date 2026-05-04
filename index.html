@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Dalli ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6dc, #ffeef2);
+      overflow: hidden;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.95);
+      padding: 35px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 320px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      min-height: 60px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: #4CAF50;
+      color: white;
+    }
+
+    #no {
+      background: #ff4d6d;
+      color: white;
+      position: relative;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    /* hearts */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff4d6d;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.5;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-10vh); }
+    }
+
+    /* final screen */
+    .final {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #ff4d6d, #ff9aa2);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .final h1 {
+      font-size: 45px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC (Glue Song) -->
+<iframe 
+  id="music"
+  width="0"
+  height="0"
+  src="https://www.youtube.com/embed/KJtq6qZ8F5Q?autoplay=0&loop=1&playlist=KJtq6qZ8F5Q"
+  allow="autoplay">
+</iframe>
+
+<!-- MAIN BOX -->
+<div class="box">
+  <h1 id="question"></h1>
+
+  <button id="yes" onclick="yesClicked()">Yes 💕</button>
+  <button id="no" onmouseover="moveNo()">No 😢</button>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="final" id="finalScreen">
+  <h1>She said YES!! 😭❤️💍</h1>
+  <h2 id="reaction"></h2>
+</div>
+
+<script>
+let text = "Dalli, will you be mine forever? 💖";
+let i = 0;
+
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("question").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 60);
+  }
+}
+typeText();
+
+function moveNo() {
+  let btn = document.getElementById("no");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  btn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+}
+
+function yesClicked() {
+  document.querySelector(".box").style.display = "none";
+  document.getElementById("finalScreen").style.display = "flex";
+
+  createHearts();
+  showReaction();
+}
+
+function createHearts() {
+  for (let i = 0; i < 50; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+  }
+}
+
+function showReaction() {
+  let reactions = [
+    "I can't believe she said YES 🥹❤️",
+    "My heart is so happy 💖",
+    "Forever starts now 💍",
+    "Dalli is mine 😭💕"
+  ];
+
+  let j = 0;
+  setInterval(() => {
+    document.getElementById("reaction").innerHTML = reactions[j % reactions.length];
+    j++;
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
